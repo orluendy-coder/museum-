@@ -1,0 +1,406 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background-color: black;
+  line-height: 1.6;
+  
+}
+/* --- NAVBAR BASE STYLING --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b1b1b;
+  color: #fff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  transition: all 0.4s ease;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #6e6d6a;
+}
+
+/* --- HAMBURGER ICON --- */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-icon:hover {
+  transform: scale(1.5);
+}
+
+/* --- RESPONSIVE MENU --- */
+#menu-toggle {
+  display: none;
+}
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #1b1b1b;
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease;
+  }
+
+  /* --- Menu expands when checked --- */
+  #menu-toggle:checked ~ .nav-links {
+    max-height: 300px;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  /* --- Animate each link --- */
+  .nav-links a {
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(4) {
+    animation-delay: 0.5s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(5) {
+    animation-delay: 0.6s;
+  }
+
+  /* --- Keyframes --- */
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-10px);
+      opacity: 0.8;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+  }
+}
+
+
+/* ===== Hero Section ===== */
+.hero {
+  background: url('https://cdn.shopify.com/s/files/1/0612/3565/8918/files/History_of_African_Tribal_Art_-_Image_1.jpg?v=1694434400') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+@keyframes heroText {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0px;
+    transform: translateY(0);
+  }
+}
+.hero h1 {
+  animation: heroText 1.5s ease forwards;
+}
+.hero p {
+  animation: heroText 1.0s ease forwards 0.3s;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: gray;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition:  0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgb(48, 47, 47);
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: #f2f2f2;
+  background-color: #0d0d0d;
+  line-height: 1.6;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar .logo {
+  font-family: 'Playfair Display', serif;
+  color: #e4e1dc;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.navbar a {
+  color: #f2f2f2;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.navbar a:hover, .navbar a.active {
+  color: #e5c07b;
+}
+
+/* Hero */
+.about-hero {
+  background: url('images/about-bg.jpg') center/cover no-repeat;
+  height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.about-hero .hero-content {
+  background: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 15px;
+  animation: fadeIn 2s ease;
+}
+
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: #6e6d6a;
+  margin-bottom: 15px;
+}
+
+.about-hero p {
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* Mission Section */
+.mission {
+  padding: 80px 10%;
+  background-color: #111;
+  text-align: center;
+}
+
+.mission h2 {
+  font-family: 'Playfair Display', serif;
+  color: #6e6d6a;
+  font-size: 2.2rem;
+  margin-bottom: 20px;
+}
+
+.mission p {
+  color: #ccc;
+  font-size: 1.1rem;
+  max-width: 900px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+/* History / Timeline */
+.history {
+  padding: 80px 10%;
+  background-color: #0f0f0f;
+  text-align: center;
+}
+
+.timeline {
+  display: grid;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.timeline-item {
+  background: #1a1a1a;
+  padding: 25px;
+  border-left: 4px solid #6e6d6a;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.timeline-item:hover {
+  background: #222;
+  transform: translateY(-5px);
+  
+}
+
+/* Team Section */
+.team {
+  padding: 80px 10%;
+  background: #111;
+  text-align: center;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.member {
+  background: #1a1a1a;
+  padding: 25px;
+  border-radius: 10px;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.member:hover {
+  background: #222;
+  transform: translateY(-8px);
+}
+
+.member img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+/* Quote */
+.quote {
+  background: #0b0b0b;
+  padding: 60px 15%;
+  text-align: center;
+  font-style: italic;
+  color: #6e6d6a;
+  animation: fadeUp 2s ease;
+}
+
+.quote p {
+  color: #ccc;
+  font-style: normal;
+  margin-top: 10px;
+}
+
+/* Footer */
+footer {
+  background: #0a0a0a;
+  padding: 30px 10%;
+  text-align: center;
+  border-top: 1px solid #222;
+  color: #aaa;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}

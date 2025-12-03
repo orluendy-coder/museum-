@@ -1,0 +1,276 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: #222;
+  background-color: black;
+  line-height: 1.6;
+  
+}
+/* --- NAVBAR BASE STYLING --- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1b1b1b;
+  color: #fff;
+  padding: 15px 30px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  font-family: "Poppins", sans-serif;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  transition: all 0.4s ease;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #6e6d6a;
+}
+
+/* --- HAMBURGER ICON --- */
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.menu-icon:hover {
+  transform: scale(1.5);
+}
+
+/* --- RESPONSIVE MENU --- */
+#menu-toggle {
+  display: none;
+}
+
+/* --- MOBILE VIEW --- */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    background: #1b1b1b;
+    flex-direction: column;
+    align-items: center;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.9s ease;
+  }
+
+  /* --- Menu expands when checked --- */
+  #menu-toggle:checked ~ .nav-links {
+    max-height: 300px;
+    animation: slideDown 0.4s ease forwards;
+  }
+
+  /* --- Animate each link --- */
+  .nav-links a {
+    opacity: 0;
+    transform: translateY(-10px);
+    animation: fadeIn 0.4s ease forwards;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(1) {
+    animation-delay: 0.2s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(2) {
+    animation-delay: 0.3s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(4) {
+    animation-delay: 0.5s;
+  }
+
+  #menu-toggle:checked ~ .nav-links a:nth-child(5) {
+    animation-delay: 0.6s;
+  }
+
+  /* --- Keyframes --- */
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      transform: translateY(-10px);
+      opacity: 0.8;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .nav-links a {
+    width: 100%;
+    text-align: center;
+    padding: 12px 0;
+  }
+}
+
+
+/* ===== Hero Section ===== */
+.hero {
+  background: url('https://www.shutterstock.com/image-photo/collage-primitive-handmade-african-masks-600w-526978330.jpg') center/cover no-repeat;
+  color: white;
+  text-align: center;
+  padding: 120px 20px;
+  position: relative;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  inset: 0;
+  z-index: 0;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  margin-bottom: 25px;
+  font-size: 1rem;
+}
+
+@keyframes heroText {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0px;
+    transform: translateY(0);
+  }
+}
+.hero h1 {
+  animation: heroText 1.5s ease forwards;
+}
+.hero p {
+  animation: heroText 1.0s ease forwards 0.3s;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 25px;
+  background-color: gray;
+  color: white;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition:  0.3s ease;
+}
+
+.btn:hover {
+  background-color: rgb(48, 47, 47);
+}
+
+/* Exhibition Grid */
+.exhibition-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 4rem 8%;
+  background: #f9f9f9;
+}
+
+.exhibition-grid .grid-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: transform 0.4s ease;
+  background: #fff;
+}
+
+.exhibition-grid .grid-item img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.exhibition-grid .info {
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.exhibition-grid .info h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.exhibition-grid .info p {
+  font-family: "Poppins", sans-serif;
+  color: #555;
+  font-size: 1rem;
+}
+
+/* Hover Animation */
+.exhibition-grid .grid-item:hover {
+  transform: translateY(-8px);
+}
+
+.exhibition-grid .grid-item:hover img {
+  transform: scale(1.1);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #12122b;
+  color: #f4f4f4;
+  font-size: 0.9rem;
+}
